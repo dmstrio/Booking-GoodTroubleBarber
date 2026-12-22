@@ -174,6 +174,81 @@ const dates = getJakartaDates(7);
       </div>
     </div>
 
+    <!-- CHANGE PIN MODAL -->
+    <div
+      id="change-pin-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+    >
+      <div class="w-full max-w-sm rounded-md border border-[#FFD100]/40 bg-[#111111] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+        <p class="text-xs font-extrabold tracking-widest text-[#FFD100] uppercase">
+          KEAMANAN ADMIN
+        </p>
+        <h2 class="font-display mt-1 text-2xl uppercase tracking-wide text-white">
+          GANTI PIN
+        </h2>
+        <form id="change-pin-form" class="mt-4 space-y-3">
+          <div>
+            <label for="old-pin-input" class="mb-1 block text-xs font-bold text-[#9E9E9E]">
+              PIN Lama
+            </label>
+            <input
+              id="old-pin-input"
+              type="password"
+              inputmode="numeric"
+              required
+              placeholder="Masukkan PIN lama"
+              class="tabular-nums w-full rounded-sm border border-[#262626] bg-[#090909] px-3.5 py-2.5 text-sm text-white focus:border-[#FFD100] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="new-pin-input" class="mb-1 block text-xs font-bold text-[#9E9E9E]">
+              PIN Baru
+            </label>
+            <input
+              id="new-pin-input"
+              type="password"
+              inputmode="numeric"
+              minlength="4"
+              required
+              placeholder="Minimal 4 angka"
+              class="tabular-nums w-full rounded-sm border border-[#262626] bg-[#090909] px-3.5 py-2.5 text-sm text-white focus:border-[#FFD100] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="confirm-pin-input" class="mb-1 block text-xs font-bold text-[#9E9E9E]">
+              Konfirmasi PIN Baru
+            </label>
+            <input
+              id="confirm-pin-input"
+              type="password"
+              inputmode="numeric"
+              minlength="4"
+              required
+              placeholder="Ulangi PIN baru"
+              class="tabular-nums w-full rounded-sm border border-[#262626] bg-[#090909] px-3.5 py-2.5 text-sm text-white focus:border-[#FFD100] focus:outline-none"
+            />
+          </div>
+          <p id="change-pin-error" class="hidden rounded-sm border border-red-500/50 bg-red-950/40 p-2.5 text-xs text-red-300"></p>
+          <div class="mt-4 flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              id="change-pin-cancel"
+              class="rounded-sm border border-[#262626] bg-[#090909] px-4 py-2.5 text-xs font-bold text-white hover:border-[#FFD100]"
+            >
+              BATAL
+            </button>
+            <button
+              type="submit"
+              id="change-pin-submit"
+              class="rounded-sm bg-[#FFD100] px-5 py-2.5 text-xs font-extrabold tracking-wider text-black hover:opacity-90 disabled:opacity-50"
+            >
+              SIMPAN PIN BARU
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <script define:vars={{ dates, sessions: NIGHT_SESSIONS }}>
       const PIN_KEY = 'gt_admin_pin';
       const pinScreen = document.getElementById('pin-screen');
@@ -446,12 +521,83 @@ const dates = getJakartaDates(7);
         }
       });
 
-      changePinBtn.addEventListener('click', async () => {
-        await showAlert(
-          'GANTI PIN ADMIN',
-          'Untuk mengubah PIN Admin secara permanen, ubah nilai ADMIN_PIN di Vercel (Settings → Environment Variables) atau di file .env lokal, lalu redeploy. Setelah itu klik Logout dan login kembali dengan PIN baru.',
-          'warning'
-        );
+      const changePinModal = document.getElementById('change-pin-modal');
+      const changePinForm = document.getElementById('change-pin-form');
+      const changePinCancel = document.getElementById('change-pin-cancel');
+      const changePinSubmit = document.getElementById('change-pin-submit');
+      const changePinError = document.getElementById('change-pin-error');
+      const oldPinInput = document.getElementById('old-pin-input');
+      const newPinInput = document.getElementById('new-pin-input');
+      const confirmPinInput = document.getElementById('confirm-pin-input');
+
+      changePinBtn.addEventListener('click', () => {
+        changePinError.classList.add('hidden');
+        changePinForm.reset();
+        changePinModal.classList.remove('hidden');
+        changePinModal.classList.add('flex');
+      });
+
+      changePinCancel.addEventListener('click', () => {
+        changePinModal.classList.add('hidden');
+        changePinModal.classList.remove('flex');
+      });
+
+      changePinModal.addEventListener('click', (e) => {
+        if (e.target === changePinModal) {
+          changePinModal.classList.add('hidden');
+          changePinModal.classList.remove('flex');
+        }
+      });
+
+      changePinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        changePinError.classList.add('hidden');
+
+        const old_pin = oldPinInput.value.trim();
+        const new_pin = newPinInput.value.trim();
+        const confirm_pin = confirmPinInput.value.trim();
+
+        if (new_pin !== confirm_pin) {
+          changePinError.textContent = 'Konfirmasi PIN baru tidak cocok.';
+          changePinError.classList.remove('hidden');
+          return;
+        }
+
+        changePinSubmit.disabled = true;
+        changePinSubmit.textContent = 'MENYIMPAN...';
+
+        try {
+          const res = await fetch('/api/admin-slot', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-admin-pin': getPin(),
+            },
+            body: JSON.stringify({
+              action: 'change_pin',
+              old_pin,
+              new_pin,
+              confirm_pin,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            changePinError.textContent = data.error || 'Gagal mengganti PIN.';
+            changePinError.classList.remove('hidden');
+            return;
+          }
+
+          localStorage.setItem(PIN_KEY, new_pin);
+          changePinModal.classList.add('hidden');
+          changePinModal.classList.remove('flex');
+          await showAlert('BERHASIL', 'PIN Admin berhasil diperbarui.', 'warning');
+        } catch {
+          changePinError.textContent = 'Koneksi bermasalah. Silakan coba lagi.';
+          changePinError.classList.remove('hidden');
+        } finally {
+          changePinSubmit.disabled = false;
+          changePinSubmit.textContent = 'SIMPAN PIN BARU';
+        }
       });
 
       logoutBtn.addEventListener('click', async () => {

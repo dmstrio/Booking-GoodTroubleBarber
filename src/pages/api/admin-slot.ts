@@ -2,15 +2,33 @@ import type { APIRoute } from 'astro';
 import { getSupabaseAdmin } from '../../lib/supabase';
 import { NIGHT_SESSIONS, getJakartaDates } from '../../lib/constants';
 
-function verifyPin(pin: string | null | undefined): boolean {
-  const expectedPin = import.meta.env.ADMIN_PIN ?? process.env.ADMIN_PIN;
+async function getExpectedPin(): Promise<string> {
+  const envPin = String(import.meta.env.ADMIN_PIN ?? process.env.ADMIN_PIN ?? '').trim();
+  try {
+    const supabase = getSupabaseAdmin();
+    const { data, error } = await supabase
+      .from('app_settings')
+      .select('value')
+      .eq('key', 'admin_pin')
+      .maybeSingle();
+    if (!error && data?.value) {
+      return String(data.value).trim();
+    }
+  } catch {
+    // Fallback to env PIN if app_settings table is not created yet
+  }
+  return envPin;
+}
+
+async function verifyPin(pin: string | null | undefined): Promise<boolean> {
+  const expectedPin = await getExpectedPin();
   if (!expectedPin) return false;
-  return String(pin ?? '').trim() === String(expectedPin).trim();
+  return String(pin ?? '').trim() === expectedPin;
 }
 
 export const GET: APIRoute = async ({ request }) => {
   const pin = request.headers.get('x-admin-pin');
-  if (!verifyPin(pin)) {
+  if (!(await verifyPin(pin))) {
     return new Response(JSON.stringify({ error: 'PIN Admin tidak valid.' }), {
       status: 401,
       headers: { 'Content-Type': 'application/json' },
@@ -60,7 +78,7 @@ export const POST: APIRoute = async ({ request }) => {
     const body = await request.json();
     const pin = request.headers.get('x-admin-pin') ?? body.pin;
 
-    if (!verifyPin(pin)) {
+    if (!(await verifyPin(pin))) {
       return new Response(JSON.stringify({ error: 'PIN Admin salah.' }), {
         status: 401,
         headers: { 'Content-Type': 'application/json' },
@@ -70,6 +88,48 @@ export const POST: APIRoute = async ({ request }) => {
     const action = String(body.action ?? '').trim();
 
     if (action === 'verify') {
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (action === 'change_pin') {
+      const oldPin = String(body.old_pin ?? '').trim();
+      const newPin = String(body.new_pin ?? '').trim();
+      const confirmPin = String(body.confirm_pin ?? '').trim();
+
+      if (!(await verifyPin(oldPin))) {
+        return new Response(JSON.stringify({ error: 'PIN lama salah.' }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      if (!newPin || newPin.length < 4) {
+        return new Response(
+          JSON.stringify({ error: 'PIN baru minimal 4 karakter/angka.' }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      if (newPin !== confirmPin) {
+        return new Response(
+          JSON.stringify({ error: 'Konfirmasi PIN baru tidak cocok.' }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const supabase = getSupabaseAdmin();
+      const { error } = await supabase
+        .from('app_settings')
+        .upsert({ key: 'admin_pin', value: newPin }, { onConflict: 'key' });
+
+      if (error) {
+        return new Response(JSON.stringify({ error: error.message }), {
+          status: 500,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
       return new Response(JSON.stringify({ ok: true }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
