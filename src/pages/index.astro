@@ -29,6 +29,7 @@ const barberWa =
       href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
   </head>
   <body class="grain-bg min-h-screen bg-[#090909] text-white antialiased selection:bg-[#FFD100] selection:text-black">
     <!-- 1. STICKY HEADER (GLASSMORPHISM) -->
@@ -637,12 +638,14 @@ const barberWa =
               </div>
 
               <div class="relative mx-auto max-w-2xl">
-                <!-- Decorative checkered tape top-right -->
-                <div class="checkered-strip pointer-events-none absolute -right-4 -top-3 z-20 h-5 w-24 rotate-[18deg] opacity-90 shadow-lg"></div>
-                <!-- Decorative checkered tape bottom-left -->
-                <div class="checkered-strip pointer-events-none absolute -bottom-3 -left-4 z-20 h-5 w-24 rotate-[18deg] opacity-90 shadow-lg"></div>
-
-                <div class="ticket-perforated relative overflow-hidden rounded-lg border border-white/15 bg-gradient-to-br from-[#161616] via-[#0e0e0e] to-[#121212] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-8">
+                <div
+                  id="digital-pass-card"
+                  class="ticket-perforated relative overflow-hidden rounded-lg border border-white/15 bg-gradient-to-br from-[#161616] via-[#0e0e0e] to-[#121212] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-8"
+                >
+                  <!-- Decorative checkered tape top-right -->
+                  <div class="checkered-strip pointer-events-none absolute -right-4 -top-2 z-20 h-4 w-24 rotate-[18deg] opacity-90 shadow-lg"></div>
+                  <!-- Decorative checkered tape bottom-left -->
+                  <div class="checkered-strip pointer-events-none absolute -bottom-2 -left-4 z-20 h-4 w-24 rotate-[18deg] opacity-90 shadow-lg"></div>
                   <!-- Header -->
                   <div class="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-white/20 pb-5">
                     <div class="flex items-center gap-3.5">
@@ -750,14 +753,14 @@ const barberWa =
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 rounded-sm bg-[#FFD100] px-6 py-3 text-xs font-extrabold tracking-wider text-black transition-transform hover:-translate-y-0.5"
                 >
-                  CHAT WA BARBER &amp; SHARELOC →
+                  CHAT KONFIRMASI WA BARBER →
                 </a>
                 <button
                   type="button"
-                  onclick="window.print()"
-                  class="inline-flex items-center gap-2 rounded-sm border border-[#262626] bg-[#111111] px-6 py-3 text-xs font-bold tracking-wider text-white hover:border-[#FFD100]"
+                  id="download-pass-btn"
+                  class="inline-flex items-center gap-2 rounded-sm border border-[#262626] bg-[#111111] px-6 py-3 text-xs font-bold tracking-wider text-white transition-colors hover:border-[#FFD100] hover:text-[#FFD100]"
                 >
-                  SIMPAN STRUK / SCREENSHOT
+                  SIMPAN STRUK (GAMBAR)
                 </button>
               </div>
             </div>
@@ -1054,54 +1057,81 @@ const barberWa =
         bookingFlow.classList.remove('hidden');
       });
 
-      confirmPaidBtn?.addEventListener('click', async () => {
+      function generateLocalBookingCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = 'GT-';
+        for (let i = 0; i < 6; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return code;
+      }
+
+      confirmPaidBtn?.addEventListener('click', () => {
         if (!pendingPayload) return;
         qrisError.classList.add('hidden');
-        confirmPaidBtn.disabled = true;
-        confirmPaidBtn.textContent = 'MEMPROSES STRUK & MENGIRIM EMAIL...';
+
+        const bookingCode = generateLocalBookingCode();
+        const total =
+          state.mainService.price +
+          state.addons.reduce((sum, a) => sum + a.price, 0);
+        const addonLabels = state.addons.map((a) => `${a.name} (${Math.round(a.price / 1000)}K)`);
+        const serviceDisplay =
+          addonLabels.length > 0
+            ? `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K) + ${addonLabels.join(' + ')}`
+            : `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K)`;
+
+        document.getElementById('pass-code').textContent = bookingCode;
+        document.getElementById('pass-customer').textContent = pendingPayload.customer_name;
+        document.getElementById('pass-datetime').textContent = `${state.selectedDateLabel} · ${state.selectedTimeLabel}`;
+        document.getElementById('pass-price').textContent = formatIDR(total);
+        document.getElementById('pass-services').textContent = serviceDisplay;
+
+        const waText = encodeURIComponent(
+          `Halo Good Trouble Barber! Saya ${pendingPayload.customer_name} sudah booking & bayar via QRIS:\nKode: ${bookingCode}\nLayanan: ${serviceDisplay}\nTanggal: ${state.selectedDateLabel}\nJam: ${state.selectedTimeLabel}\nTotal: ${formatIDR(total)}\nMohon konfirmasi & info shareloc Bintaro ya!`
+        );
+        document.getElementById('pass-wa-link').href = `https://wa.me/${barberWa}?text=${waText}`;
+
+        // Simpan ke database di background (tidak menghalangi struk tampil)
+        fetch('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(pendingPayload),
+        }).catch(() => {});
+
+        qrisPayment.classList.add('hidden');
+        digitalPass.classList.remove('hidden');
+        digitalPass.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      const downloadPassBtn = document.getElementById('download-pass-btn');
+      downloadPassBtn?.addEventListener('click', async () => {
+        const card = document.getElementById('digital-pass-card');
+        if (!card) return;
+
+        const originalText = downloadPassBtn.textContent;
+        downloadPassBtn.disabled = true;
+        downloadPassBtn.textContent = 'MENYIMPAN GAMBAR...';
 
         try {
-          const res = await fetch('/api/book', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(pendingPayload),
-          });
-          const data = await res.json();
-
-          if (!res.ok) {
-            qrisError.textContent = data.error || 'Gagal mengunci slot.';
-            qrisError.classList.remove('hidden');
-            await loadSlots();
+          if (typeof window.html2canvas !== 'function') {
+            window.print();
             return;
           }
-
-          const b = data.booking;
-          const addonLabels = state.addons.map((a) => `${a.name} (${Math.round(a.price / 1000)}K)`);
-          const serviceDisplay =
-            addonLabels.length > 0
-              ? `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K) + ${addonLabels.join(' + ')}`
-              : `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K)`;
-
-          document.getElementById('pass-code').textContent = b.booking_code;
-          document.getElementById('pass-customer').textContent = b.customer_name;
-          document.getElementById('pass-datetime').textContent = `${state.selectedDateLabel} · ${state.selectedTimeLabel}`;
-          document.getElementById('pass-price').textContent = formatIDR(b.total_price);
-          document.getElementById('pass-services').textContent = serviceDisplay;
-
-          const waText = encodeURIComponent(
-            `Halo Good Trouble Barber! Saya ${b.customer_name} sudah booking & bayar via QRIS:\nKode: ${b.booking_code}\nTanggal: ${state.selectedDateLabel}\nJam: ${state.selectedTimeLabel}\nMohon info shareloc Bintaro ya!`
-          );
-          document.getElementById('pass-wa-link').href = `https://wa.me/${barberWa}?text=${waText}`;
-
-          qrisPayment.classList.add('hidden');
-          digitalPass.classList.remove('hidden');
-          digitalPass.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const canvas = await window.html2canvas(card, {
+            backgroundColor: '#090909',
+            scale: 2,
+            useCORS: true,
+          });
+          const link = document.createElement('a');
+          const code = document.getElementById('pass-code')?.textContent?.trim() || 'booking';
+          link.download = `GoodTrouble-Struk-${code}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
         } catch (err) {
-          qrisError.textContent = 'Koneksi bermasalah. Silakan coba lagi.';
-          qrisError.classList.remove('hidden');
+          window.print();
         } finally {
-          confirmPaidBtn.disabled = false;
-          confirmPaidBtn.textContent = 'SUDAH BAYAR ✓';
+          downloadPassBtn.disabled = false;
+          downloadPassBtn.textContent = originalText;
         }
       });
 
