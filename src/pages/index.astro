@@ -544,13 +544,12 @@ const barberWa =
 
                     <div>
                       <label for="customer_email" class="block text-xs font-bold text-white mb-1.5">
-                        Email <span class="text-[#FFD100]">*</span> <span class="text-[#9E9E9E] font-normal">(Untuk pengiriman struk booking)</span>
+                        Email <span class="text-[#9E9E9E] font-normal">(Opsional)</span>
                       </label>
                       <input
                         id="customer_email"
                         name="customer_email"
                         type="email"
-                        required
                         placeholder="nama@email.com"
                         class="w-full rounded-sm border border-[#262626] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-[#9E9E9E]/50 focus:border-[#FFD100] focus:outline-none"
                       />
@@ -603,6 +602,14 @@ const barberWa =
                     class="mx-auto w-full rounded-md object-contain"
                   />
                 </div>
+
+                <a
+                  href="/images/qris.jpg"
+                  download="QRIS-GoodTroubleBarber.jpg"
+                  class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-sm border border-[#FFD100]/50 bg-[#090909] px-4 py-2.5 text-xs font-bold tracking-wider text-[#FFD100] transition-colors hover:bg-[#FFD100]/10"
+                >
+                  DOWNLOAD QRIS KE GALERI ↓
+                </a>
 
                 <div class="mt-4 rounded-sm border border-[#262626] bg-[#090909] p-3.5 text-left text-xs space-y-1.5">
                   <div class="flex justify-between gap-2">
@@ -1101,31 +1108,138 @@ const barberWa =
       });
 
       const downloadPassBtn = document.getElementById('download-pass-btn');
-      downloadPassBtn?.addEventListener('click', async () => {
-        const card = document.getElementById('digital-pass-card');
-        if (!card) return;
-
+      downloadPassBtn?.addEventListener('click', () => {
         const originalText = downloadPassBtn.textContent;
         downloadPassBtn.disabled = true;
         downloadPassBtn.textContent = 'MENYIMPAN GAMBAR...';
 
         try {
-          if (typeof window.html2canvas !== 'function') {
-            window.print();
-            return;
-          }
-          const canvas = await window.html2canvas(card, {
-            backgroundColor: '#090909',
-            scale: 2,
-            useCORS: true,
-          });
-          const link = document.createElement('a');
-          const code = document.getElementById('pass-code')?.textContent?.trim() || 'booking';
-          link.download = `GoodTrouble-Struk-${code}.png`;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-        } catch (err) {
-          window.print();
+          const code = document.getElementById('pass-code')?.textContent?.trim() || 'GT-BOOKING';
+          const customer = document.getElementById('pass-customer')?.textContent?.trim() || '-';
+          const datetime = document.getElementById('pass-datetime')?.textContent?.trim() || '-';
+          const services = document.getElementById('pass-services')?.textContent?.trim() || '-';
+          const price = document.getElementById('pass-price')?.textContent?.trim() || 'IDR 0';
+
+          const canvas = document.createElement('canvas');
+          const w = 1080;
+          const h = 720;
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+
+          // Outer dark bg
+          ctx.fillStyle = '#090909';
+          ctx.fillRect(0, 0, w, h);
+
+          // Card background
+          ctx.fillStyle = '#141414';
+          ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(40, 40, w - 80, h - 80, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          // Yellow top accent bar
+          ctx.fillStyle = '#FFD100';
+          ctx.fillRect(40, 40, w - 80, 10);
+
+          // Header text
+          ctx.fillStyle = '#FFD100';
+          ctx.font = 'bold 42px Arial, sans-serif';
+          ctx.fillText('GOOD TROUBLE BARBER', 90, 125);
+          ctx.fillStyle = '#9E9E9E';
+          ctx.font = '600 20px Arial, sans-serif';
+          ctx.fillText('DIGITAL BOOKING PASS · STRUK BOOKING CONFIRMED', 90, 160);
+
+          // Dashed divider
+          ctx.save();
+          ctx.setLineDash([12, 10]);
+          ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(80, 195);
+          ctx.lineTo(w - 80, 195);
+          ctx.stroke();
+          ctx.restore();
+
+          // Booking Code
+          ctx.fillStyle = '#9E9E9E';
+          ctx.font = '500 20px Arial, sans-serif';
+          ctx.fillText('BOOKING CODE', 90, 245);
+          ctx.fillStyle = '#FFD100';
+          ctx.font = 'bold 64px Arial, sans-serif';
+          ctx.fillText(code, 90, 310);
+
+          // Stamp badge
+          ctx.save();
+          ctx.translate(490, 275);
+          ctx.rotate(-0.1);
+          ctx.strokeStyle = '#FFD100';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(0, 0, 210, 46);
+          ctx.fillStyle = '#FFD100';
+          ctx.font = 'bold 20px Arial, sans-serif';
+          ctx.fillText('SLOT RESERVED', 20, 30);
+          ctx.restore();
+
+          // Row 1: Date & Time / Customer
+          ctx.fillStyle = '#9E9E9E';
+          ctx.font = '500 18px Arial, sans-serif';
+          ctx.fillText('DATE & TIME', 90, 385);
+          ctx.textAlign = 'right';
+          ctx.fillText('CUSTOMER', w - 90, 385);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 26px Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(datetime, 90, 420);
+          ctx.textAlign = 'right';
+          ctx.fillText(customer, w - 90, 420);
+
+          // Row 2: Service / Total Price
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9E9E9E';
+          ctx.font = '500 18px Arial, sans-serif';
+          ctx.fillText('SERVICE', 90, 480);
+          ctx.textAlign = 'right';
+          ctx.fillText('TOTAL PRICE', w - 90, 480);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 24px Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(services.slice(0, 48), 90, 515);
+
+          ctx.fillStyle = '#FFD100';
+          ctx.font = 'bold 40px Arial, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(price, w - 90, 520);
+
+          // Location
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#9E9E9E';
+          ctx.font = '500 18px Arial, sans-serif';
+          ctx.fillText('LOCATION', 90, 575);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 22px Arial, sans-serif';
+          ctx.fillText('Bintaro (1 Chair Private Session, Zero Queue)', 90, 605);
+
+          // Notes
+          ctx.fillStyle = '#9E9E9E';
+          ctx.font = '400 18px Arial, sans-serif';
+          ctx.fillText('Toleransi keterlambatan maks 10 menit. Tunjukkan struk ini ke WhatsApp barber.', 90, 645);
+
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = `GoodTrouble-Struk-${code}.png`;
+            link.href = url;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }, 'image/png');
         } finally {
           downloadPassBtn.disabled = false;
           downloadPassBtn.textContent = originalText;
