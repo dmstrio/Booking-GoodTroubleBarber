@@ -1,0 +1,1173 @@
+---
+import '../styles/global.css';
+import {
+  MAIN_SERVICES,
+  ADDON_SERVICES,
+  NIGHT_SESSIONS,
+  getJakartaDates,
+  formatIDR,
+} from '../lib/constants';
+
+const dates = getJakartaDates(7);
+const barberWa =
+  import.meta.env.PUBLIC_BARBER_WA ?? process.env.PUBLIC_BARBER_WA ?? '6281234567890';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GOOD TROUBLE BARBER — Bintaro 1 Chair Private Session</title>
+    <meta
+      name="description"
+      content="Good Trouble Barber Bintaro. Sesi potong rambut malam privat (19:00 - 23:00 WIB), 1 kursi, 1 kapster, tanpa antre."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="grain-bg min-h-screen bg-[#090909] text-white antialiased selection:bg-[#FFD100] selection:text-black">
+    <!-- 1. STICKY HEADER (GLASSMORPHISM) -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/60 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#home" class="flex items-center group">
+          <img
+            src="/logo.png"
+            alt="Good Trouble Barber Logo"
+            class="h-12 w-auto object-contain sm:h-14 transition-transform group-hover:scale-105"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span
+            class="hidden h-12 items-center justify-center font-display text-2xl tracking-wider text-[#FFD100]"
+          >
+            GOOD TROUBLE
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-xs font-bold tracking-widest text-[#9E9E9E] md:flex">
+          <a href="#home" class="hover:text-[#FFD100] transition-colors">HOME</a>
+          <a href="#barber" class="hover:text-[#FFD100] transition-colors">BARBER</a>
+          <a href="#gallery" class="hover:text-[#FFD100] transition-colors">GALLERY</a>
+          <a href="#services" class="hover:text-[#FFD100] transition-colors">SERVICES</a>
+          <a href="#booking" class="hover:text-[#FFD100] transition-colors">BOOK</a>
+        </nav>
+
+        <a
+          href="#booking"
+          class="inline-flex items-center gap-1.5 rounded-sm bg-[#FFD100] px-4 py-2 text-xs font-extrabold tracking-wider text-black transition-transform hover:-translate-y-0.5 active:translate-y-0"
+        >
+          BOOK YOUR CUT <span>→</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. HERO SECTION -->
+      <section id="home" class="relative overflow-hidden border-b border-[#262626] py-14 sm:py-20">
+        <img
+          src="/images/hero-bg.jpg"
+          alt="Good Trouble Barber Interior"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090909]/95 via-[#090909]/75 to-[#090909]/45"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-[#090909]/60"></div>
+
+        <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#FFD100]/40 bg-[#111111] px-3.5 py-1.5 text-[11px] font-bold tracking-widest text-[#FFD100]">
+              <span class="h-2 w-2 rounded-full bg-[#FFD100]"></span>
+              BINTARO · 1 CHAIR PRIVATE SESSION
+            </div>
+
+            <div class="relative inline-block">
+              <!-- Crown doodle SVG -->
+              <svg
+                class="absolute -top-7 right-2 h-8 w-10 -rotate-12 text-[#FFD100]"
+                viewBox="0 0 64 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 38L12 14L26 26L34 8L44 26L56 14L58 38H6Z" />
+                <path d="M8 43H56" />
+              </svg>
+              <h1 class="font-display text-5xl uppercase leading-[0.95] tracking-tight text-white sm:text-7xl">
+                GOOD CUTS.<br />
+                <span class="text-[#FFD100]">NO BAD DAYS.</span>
+              </h1>
+            </div>
+
+            <p class="mt-4 text-xs font-extrabold tracking-[0.25em] text-white/90 uppercase">
+              GOOD TROUBLE BARBER
+            </p>
+            <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#9E9E9E] sm:text-base">
+              Sesi potong rambut malam privat di Bintaro. Buka setiap hari pukul{' '}
+              <span class="font-semibold text-white">19:00 – 23:00 WIB</span> dengan kuota{' '}
+              <span class="font-semibold text-[#FFD100]">4 slot eksklusif per malam</span>. Datang sesuai jam, langsung duduk di kursi.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#booking"
+                class="inline-flex items-center gap-2 rounded-sm bg-[#FFD100] px-6 py-3.5 text-sm font-extrabold tracking-wider text-black transition-transform hover:-translate-y-0.5"
+              >
+                BOOK YOUR CUT <span>→</span>
+              </a>
+              <a
+                href="https://www.instagram.com/goodtroublebarber"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-sm border border-[#262626] bg-[#111111] px-5 py-3.5 text-sm font-bold tracking-wider text-white transition-colors hover:border-[#FFD100] hover:text-[#FFD100]"
+              >
+                WATCH MORE
+              </a>
+            </div>
+          </div>
+
+          <div class="relative lg:col-span-5">
+            <div class="relative overflow-hidden rounded-sm border border-[#262626] bg-[#111111] p-2">
+              <img
+                src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80"
+                alt="Good Trouble Barber cutting hair"
+                class="h-[340px] w-full object-cover grayscale contrast-125 sm:h-[420px]"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909]/90 via-transparent to-transparent"></div>
+              <p class="font-marker absolute bottom-5 right-5 -rotate-3 text-xl text-[#FFD100] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-2xl">
+                THE TROUBLE STARTS SOON.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. OUR SERVICES -->
+      <section id="barber" class="border-b border-[#262626] py-16">
+        <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="text-xs font-bold tracking-[0.2em] text-[#FFD100] uppercase">
+              SOLO OPERATOR · BINTARO
+            </p>
+            <h2 class="font-display mt-1 text-4xl uppercase text-white sm:text-5xl">
+              MEET THE TROUBLEMAKER
+            </h2>
+            <p class="mt-3 text-lg font-bold text-[#FFD100]">
+              1 Chair · 1 Barber · Full focus, zero rush.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-[#9E9E9E]">
+              Satu kursi, satu kapster, dan perhatian penuh pada setiap detail. Melalui konsep private session di Bintaro, Good Trouble Barber menghadirkan pengalaman potong rambut yang lebih personal, dengan pengerjaan presisi yang disesuaikan dengan bentuk kepala dan karakter setiap pelanggan.
+            </p>
+
+            <div class="mt-6 rounded-sm border border-[#FFD100]/40 bg-[#111111] p-5">
+              <p class="text-xs font-extrabold tracking-widest text-[#FFD100] uppercase">
+                PRIVATE SESSION POLICY
+              </p>
+              <ul class="mt-3 space-y-2 text-sm text-[#9E9E9E]">
+                <li>
+                  <strong class="text-white">• Tanpa Antre:</strong> Datang sesuai jam slot, langsung duduk di kursi.
+                </li>
+                <li>
+                  <strong class="text-white">• Kursi Privat:</strong> 100% fokus pengerjaan & sterilisasi alat tiap sesi.
+                </li>
+                <li>
+                  <strong class="text-white">• Toleransi Keterlambatan:</strong> Maksimal <span class="text-[#FFD100] font-semibold">10 menit</span> agar sesi berikutnya tetap aman.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="group relative overflow-hidden rounded-sm border border-[#262626] bg-[#111111] p-2 transition-colors duration-500 hover:border-[#FFD100]/60">
+              <div class="relative overflow-hidden rounded-sm">
+                <img
+                  src="/images/barber.jpg"
+                  alt="Polanko — Resident Barber & Owner at Good Trouble Bintaro"
+                  class="h-[420px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/25 to-transparent opacity-85 transition-opacity duration-500 group-hover:opacity-95"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between rounded-sm border border-white/10 bg-[#090909]/80 px-4 py-3 backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1">
+                  <div>
+                    <span class="inline-block rounded-sm bg-[#FFD100] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-black">
+                      RESIDENT BARBER & OWNER
+                    </span>
+                    <p class="font-display mt-1 text-3xl tracking-wide text-white">POLANKO</p>
+                    <p class="text-[11px] font-semibold tracking-widest text-[#9E9E9E] uppercase">
+                      GOOD TROUBLE BINTARO
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. OUR GALLERY -->
+      <section id="gallery" class="border-b border-[#262626] py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#FFD100] uppercase">REAL CUTS</p>
+              <h2 class="font-display mt-1 text-4xl uppercase text-white sm:text-5xl">
+                OUR GALLERY
+              </h2>
+            </div>
+            <a
+              href="https://www.instagram.com/goodtroublebarber"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-bold text-[#FFD100] hover:underline"
+            >
+              @goodtroublebarber →
+            </a>
+          </div>
+        </div>
+
+        <div class="relative w-full">
+          <button
+            type="button"
+            id="gallery-prev"
+            aria-label="Scroll gallery left"
+            class="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-sm border border-white/15 bg-[#090909]/80 text-base font-extrabold text-white backdrop-blur-md transition-colors hover:border-[#FFD100] hover:bg-[#FFD100] hover:text-black sm:left-6"
+          >
+            ←
+          </button>
+
+          <button
+            type="button"
+            id="gallery-next"
+            aria-label="Scroll gallery right"
+            class="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-sm border border-white/15 bg-[#090909]/80 text-base font-extrabold text-white backdrop-blur-md transition-colors hover:border-[#FFD100] hover:bg-[#FFD100] hover:text-black sm:right-6"
+          >
+            →
+          </button>
+
+          <div
+            id="gallery-track"
+            class="flex gap-5 overflow-x-auto px-4 pb-4 pt-3 select-none cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {
+              [2, 3, 4, 5, 6, 7, 8, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                <div class="chamfer-card group relative w-[240px] shrink-0 bg-[#1A1A1A] p-[1px] transition-colors duration-300 hover:bg-[#FFD100] sm:w-[270px]">
+                  <div class="chamfer-card bg-[#111111] p-2">
+                    <div class="chamfer-card overflow-hidden">
+                      <img
+                        src={`/images/gallery-${num}.jpg`}
+                        alt={`Good Trouble Barber Cut ${num}`}
+                        draggable="false"
+                        class="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-72"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. BOOK YOUR CUT -->
+      <section id="services" class="border-b border-[#262626] py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#FFD100] uppercase">TAP TO SELECT</p>
+              <h2 class="font-display mt-1 text-4xl uppercase text-white sm:text-5xl">
+                OUR SERVICES
+              </h2>
+            </div>
+            <p class="max-w-md text-sm text-[#9E9E9E]">
+              Pilih potongan utama dan add-on grooming. Pilihanmu langsung terhubung ke kalkulator booking di bawah.
+            </p>
+          </div>
+
+          <!-- Main Cuts -->
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="main-services-grid">
+            {
+              MAIN_SERVICES.map((service, index) => {
+                const isDefault = index === 0;
+                return (
+                  <button
+                    type="button"
+                    data-service-id={service.id}
+                    data-service-name={service.name}
+                    data-service-price={service.price}
+                    class={`service-card group relative flex flex-col justify-between rounded-sm border p-5 text-left transition-all ${
+                      isDefault
+                        ? 'border-[#FFD100] bg-[#111111] ring-1 ring-[#FFD100]'
+                        : 'border-[#262626] bg-[#111111] hover:border-[#FFD100]/60'
+                    }`}
+                  >
+                    <div>
+                      <div class="flex items-start justify-between gap-2">
+                        <span class="font-display text-2xl uppercase text-white">
+                          {service.name}
+                        </span>
+                        <span class="tabular-nums text-base font-extrabold text-[#FFD100]">
+                          {service.priceLabel}
+                        </span>
+                      </div>
+
+                      {service.badge && (
+                        <span class="mt-2 inline-block rounded-sm bg-[#FFD100] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-black">
+                          {service.badge}
+                        </span>
+                      )}
+
+                      <p class="mt-3 text-sm text-[#9E9E9E]">{service.description}</p>
+                    </div>
+
+                    <div class="mt-5 flex items-center justify-between border-t border-[#262626] pt-3 text-xs">
+                      <span class="tabular-nums text-[#9E9E9E]">{service.duration}</span>
+                      <span
+                        class={`service-status font-bold tracking-wider ${
+                          isDefault ? 'text-[#FFD100]' : 'text-[#9E9E9E] group-hover:text-white'
+                        }`}
+                      >
+                        {isDefault ? 'TERPILIH ✓' : 'PILIH →'}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })
+            }
+          </div>
+
+          <!-- Add-ons -->
+          <div class="mt-8 rounded-sm border border-[#262626] bg-[#111111] p-5">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xl uppercase text-white">
+                  EXTRA GROOMING / ADD-ONS
+                </h3>
+                <p class="text-xs text-[#9E9E9E]">Opsional — bisa pilih lebih dari satu</p>
+              </div>
+              <span class="text-xs font-bold tracking-wider text-[#FFD100]">TAP UNTUK TAMBAH</span>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3" id="addons-grid">
+              {
+                ADDON_SERVICES.map((addon) => (
+                  <button
+                    type="button"
+                    data-addon-id={addon.id}
+                    data-addon-name={addon.name}
+                    data-addon-price={addon.price}
+                    class="addon-card flex items-center justify-between rounded-sm border border-[#262626] bg-[#090909] p-4 text-left transition-all hover:border-[#FFD100]/60"
+                  >
+                    <div>
+                      <p class="font-bold text-white">{addon.name}</p>
+                      <p class="text-xs text-[#9E9E9E]">
+                        {addon.duration} · {addon.description}
+                      </p>
+                    </div>
+                    <span class="tabular-nums text-sm font-extrabold text-[#FFD100]">
+                      {addon.priceLabel}
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MEET THE TROUBLEMAKER -->
+      <section id="booking" class="py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="rounded-sm border border-[#262626] bg-[#111111] p-5 sm:p-8">
+            <div class="mb-6 flex flex-col justify-between gap-4 border-b border-[#262626] pb-6 sm:flex-row sm:items-center">
+              <div>
+                <h2 class="font-display text-3xl uppercase text-white sm:text-4xl">
+                  BOOK YOUR CUT
+                </h2>
+                <p class="mt-1 text-sm text-[#9E9E9E]">
+                  Pick your time. Get your spot. <span class="text-[#FFD100]">Open Daily · 4 Night Slots</span>
+                </p>
+              </div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#262626] bg-[#090909] px-4 py-2 text-xs font-semibold text-[#9E9E9E]">
+                <span class="h-2 w-2 rounded-full bg-[#FFD100]"></span>
+                Bintaro · 19:00 – 23:00 WIB
+              </div>
+            </div>
+
+            <!-- Booking Form Container -->
+            <div id="booking-flow">
+              <!-- Live Summary Bar -->
+              <div class="mb-8 grid gap-4 rounded-sm border border-[#FFD100]/40 bg-[#090909] p-4 sm:grid-cols-3">
+                <div>
+                  <p class="text-[11px] font-bold tracking-wider text-[#9E9E9E] uppercase">
+                    LAYANAN & ADD-ONS
+                  </p>
+                  <p id="summary-services" class="mt-1 font-bold text-white">SKIN FADE</p>
+                </div>
+                <div>
+                  <p class="text-[11px] font-bold tracking-wider text-[#9E9E9E] uppercase">
+                    TANGGAL & JAM SESI
+                  </p>
+                  <p id="summary-datetime" class="tabular-nums mt-1 font-bold text-[#FFD100]">
+                    Pilih tanggal & jam
+                  </p>
+                </div>
+                <div class="sm:text-right">
+                  <p class="text-[11px] font-bold tracking-wider text-[#9E9E9E] uppercase">
+                    TOTAL ESTIMASI
+                  </p>
+                  <p id="summary-total" class="tabular-nums mt-1 text-2xl font-extrabold text-[#FFD100]">
+                    {formatIDR(MAIN_SERVICES[0].price)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid gap-8 lg:grid-cols-12">
+                <!-- Left: Step 01 & Step 02 -->
+                <div class="space-y-8 lg:col-span-7">
+                  <!-- 01. CHOOSE DATE -->
+                  <div>
+                    <p class="mb-3 text-xs font-extrabold tracking-widest text-[#FFD100] uppercase">
+                      01. CHOOSE DATE
+                    </p>
+                    <div class="flex gap-2.5 overflow-x-auto pb-2" id="date-picker">
+                      {
+                        dates.map((d, i) => (
+                          <button
+                            type="button"
+                            data-date={d.dateStr}
+                            data-full-label={d.fullLabel}
+                            class={`date-btn flex min-w-[96px] flex-col items-center rounded-sm border p-3 text-center transition-all ${
+                              i === 0
+                                ? 'border-[#FFD100] bg-[#FFD100] text-black'
+                                : 'border-[#262626] bg-[#090909] text-white hover:border-[#FFD100]/60'
+                            }`}
+                          >
+                            <span class="text-[11px] font-bold uppercase opacity-80">
+                              {d.dayLabel}
+                            </span>
+                            <span class="tabular-nums mt-0.5 text-sm font-extrabold">
+                              {d.shortDate}
+                            </span>
+                            <span
+                              data-badge-for={d.dateStr}
+                              class={`mt-2 rounded-sm px-2 py-0.5 text-[10px] font-extrabold ${
+                                i === 0
+                                  ? 'bg-black text-[#FFD100]'
+                                  : 'bg-[#111111] text-[#FFD100]'
+                              }`}
+                            >
+                              4 SLOTS
+                            </span>
+                          </button>
+                        ))
+                      }
+                    </div>
+                  </div>
+
+                  <!-- 02. CHOOSE NIGHT SESSION -->
+                  <div>
+                    <div class="mb-3 flex items-center justify-between">
+                      <p class="text-xs font-extrabold tracking-widest text-[#FFD100] uppercase">
+                        02. CHOOSE NIGHT SESSION (4 SLOTS DAILY)
+                      </p>
+                      <span id="available-count-label" class="text-xs text-[#9E9E9E]">
+                        Memuat slot...
+                      </span>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2" id="session-grid">
+                      {
+                        NIGHT_SESSIONS.map((session) => (
+                          <button
+                            type="button"
+                            data-session-time={session.time}
+                            data-session-label={session.label}
+                            data-session-number={session.sessionNumber}
+                            class="session-btn flex flex-col items-center justify-center rounded-sm border border-[#262626] bg-[#090909] p-5 text-center transition-all hover:border-[#FFD100]/60"
+                          >
+                            <span class="text-[11px] font-bold tracking-widest text-[#9E9E9E] uppercase">
+                              {session.sessionNumber}
+                            </span>
+                            <span class="tabular-nums mt-1 text-2xl font-extrabold">
+                              {session.label}
+                            </span>
+                            <span class="session-status mt-1.5 text-[11px] font-extrabold tracking-wider text-[#FFD100]">
+                              AVAILABLE
+                            </span>
+                          </button>
+                        ))
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Step 03 -->
+                <div class="lg:col-span-5">
+                  <form
+                    id="booking-form"
+                    class="rounded-sm border border-[#262626] bg-[#090909] p-5 space-y-4"
+                  >
+                    <p class="text-xs font-extrabold tracking-widest text-[#FFD100] uppercase">
+                      03. ENTER DETAILS
+                    </p>
+
+                    <div>
+                      <label for="customer_name" class="block text-xs font-bold text-white mb-1.5">
+                        Nama Panggilan <span class="text-[#FFD100]">*</span>
+                      </label>
+                      <input
+                        id="customer_name"
+                        name="customer_name"
+                        type="text"
+                        required
+                        placeholder="Contoh: Reza"
+                        class="w-full rounded-sm border border-[#262626] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-[#9E9E9E]/50 focus:border-[#FFD100] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="customer_wa" class="block text-xs font-bold text-white mb-1.5">
+                        Nomor WhatsApp <span class="text-[#FFD100]">*</span>
+                      </label>
+                      <input
+                        id="customer_wa"
+                        name="customer_wa"
+                        type="tel"
+                        required
+                        placeholder="081234567890"
+                        class="tabular-nums w-full rounded-sm border border-[#262626] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-[#9E9E9E]/50 focus:border-[#FFD100] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="customer_email" class="block text-xs font-bold text-white mb-1.5">
+                        Email <span class="text-[#FFD100]">*</span> <span class="text-[#9E9E9E] font-normal">(Untuk pengiriman struk booking)</span>
+                      </label>
+                      <input
+                        id="customer_email"
+                        name="customer_email"
+                        type="email"
+                        required
+                        placeholder="nama@email.com"
+                        class="w-full rounded-sm border border-[#262626] bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-[#9E9E9E]/50 focus:border-[#FFD100] focus:outline-none"
+                      />
+                    </div>
+
+                    <div class="rounded-sm border border-[#262626] bg-[#111111] p-3 text-xs text-[#9E9E9E]">
+                      <strong class="text-[#FFD100]">Info Tepat Waktu:</strong> Toleransi keterlambatan maksimal 10 menit. Datang 5 menit lebih awal sangat disarankan.
+                    </div>
+
+                    <p id="booking-error" class="hidden rounded-sm border border-red-500/50 bg-red-950/40 p-3 text-xs text-red-300"></p>
+
+                    <button
+                      type="submit"
+                      id="submit-booking-btn"
+                      class="w-full rounded-sm bg-[#FFD100] px-5 py-3.5 text-sm font-extrabold tracking-wider text-black transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      LANJUT KE PEMBAYARAN QRIS →
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6B. QRIS STATIC PAYMENT (Hidden until form submitted) -->
+            <div id="qris-payment" class="hidden">
+              <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2 rounded-full border border-[#FFD100]/40 bg-[#FFD100]/10 px-3.5 py-1 text-xs font-bold text-[#FFD100]">
+                  STEP 4 · PEMBAYARAN QRIS
+                </div>
+                <button
+                  type="button"
+                  id="qris-back-btn"
+                  class="text-xs font-bold text-[#9E9E9E] hover:text-white transition-colors"
+                >
+                  ← Kembali ubah jadwal
+                </button>
+              </div>
+
+              <div class="mx-auto max-w-md text-center">
+                <p class="mb-4 text-sm text-[#9E9E9E]">
+                  Scan QRIS di bawah ini sebesar{' '}
+                  <strong id="qris-total" class="text-[#FFD100] tabular-nums">IDR 0</strong>{' '}
+                  lalu klik tombol <strong class="text-white">Sudah Bayar</strong>.
+                </p>
+
+                <div class="overflow-hidden rounded-lg border border-[#262626] bg-[#090909] p-2 shadow-2xl">
+                  <img
+                    src="/images/qris.jpg"
+                    alt="QRIS Good Trouble Barber"
+                    class="mx-auto w-full rounded-md object-contain"
+                  />
+                </div>
+
+                <div class="mt-4 rounded-sm border border-[#262626] bg-[#090909] p-3.5 text-left text-xs space-y-1.5">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-[#9E9E9E]">Layanan:</span>
+                    <span id="qris-services" class="font-bold text-white text-right">-</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-[#9E9E9E]">Jadwal:</span>
+                    <span id="qris-datetime" class="font-bold text-[#FFD100] text-right tabular-nums">-</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-[#9E9E9E]">Email Struk:</span>
+                    <span id="qris-email" class="font-semibold text-white text-right">-</span>
+                  </div>
+                </div>
+
+                <p id="qris-error" class="mt-4 hidden rounded-sm border border-red-500/50 bg-red-950/40 p-3 text-xs text-red-300 text-left"></p>
+
+                <button
+                  type="button"
+                  id="confirm-paid-btn"
+                  class="mt-5 w-full rounded-sm bg-[#FFD100] px-6 py-4 text-sm font-extrabold tracking-wider text-black transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  SUDAH BAYAR ✓
+                </button>
+              </div>
+            </div>
+
+            <!-- 7. DIGITAL BOOKING PASS (Hidden until payment confirmed) -->
+            <div id="digital-pass" class="hidden">
+              <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/30 px-4 py-1.5 text-xs font-bold tracking-wider text-emerald-400">
+                BOOKING SUCCESSFUL ✓
+              </div>
+
+              <div class="relative mx-auto max-w-2xl">
+                <!-- Decorative checkered tape top-right -->
+                <div class="checkered-strip pointer-events-none absolute -right-4 -top-3 z-20 h-5 w-24 rotate-[18deg] opacity-90 shadow-lg"></div>
+                <!-- Decorative checkered tape bottom-left -->
+                <div class="checkered-strip pointer-events-none absolute -bottom-3 -left-4 z-20 h-5 w-24 rotate-[18deg] opacity-90 shadow-lg"></div>
+
+                <div class="ticket-perforated relative overflow-hidden rounded-lg border border-white/15 bg-gradient-to-br from-[#161616] via-[#0e0e0e] to-[#121212] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-8">
+                  <!-- Header -->
+                  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-white/20 pb-5">
+                    <div class="flex items-center gap-3.5">
+                      <img
+                        src="/logo.png"
+                        alt="Good Trouble Logo"
+                        class="h-11 w-auto object-contain sm:h-12"
+                        onerror="this.style.display='none';"
+                      />
+                      <div>
+                        <p class="font-display text-xl tracking-wide text-[#FFD100] sm:text-2xl">
+                          DIGITAL BOOKING PASS
+                        </p>
+                        <p class="text-[11px] font-semibold tracking-widest text-[#9E9E9E] uppercase">
+                          STRUK BOOKING CONFIRMED
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Barcode + QR -->
+                    <div class="flex items-center gap-3">
+                      <div class="text-right">
+                        <div class="flex h-9 items-end gap-[2px] bg-white px-2 py-1">
+                          <span class="h-full w-[2px] bg-black"></span>
+                          <span class="h-full w-[1px] bg-black"></span>
+                          <span class="h-full w-[3px] bg-black"></span>
+                          <span class="h-full w-[1px] bg-black"></span>
+                          <span class="h-full w-[2px] bg-black"></span>
+                          <span class="h-full w-[4px] bg-black"></span>
+                          <span class="h-full w-[1px] bg-black"></span>
+                          <span class="h-full w-[2px] bg-black"></span>
+                          <span class="h-full w-[3px] bg-black"></span>
+                          <span class="h-full w-[1px] bg-black"></span>
+                          <span class="h-full w-[2px] bg-black"></span>
+                          <span class="h-full w-[2px] bg-black"></span>
+                        </div>
+                        <p class="mt-1 text-[9px] font-bold tracking-widest text-[#9E9E9E]">
+                          GT-BINTARO-2026
+                        </p>
+                      </div>
+                      <div class="rounded-sm bg-white p-1">
+                        <svg class="h-10 w-10 text-black" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v4h-2v-4zm-4 2h2v2h-2v-2zm2 0h2v2h-2v-2z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Booking Code -->
+                  <div class="mt-5">
+                    <p class="text-xs text-[#9E9E9E]">Booking Code:</p>
+                    <div class="mt-1 flex flex-wrap items-center gap-3">
+                      <p id="pass-code" class="tabular-nums font-display text-3xl tracking-wider text-[#FFD100] sm:text-4xl">
+                        GT-XXXXXX
+                      </p>
+                      <span class="inline-block -rotate-6 rounded-sm border-2 border-[#FFD100] px-2.5 py-0.5 text-[10px] font-extrabold tracking-widest text-[#FFD100] uppercase">
+                        SLOT RESERVED
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Details Grid -->
+                  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <p class="text-xs text-[#9E9E9E]">Date &amp; Time:</p>
+                      <p id="pass-datetime" class="tabular-nums mt-0.5 text-sm font-bold text-white">-</p>
+                    </div>
+                    <div class="sm:text-right">
+                      <p class="text-xs text-[#9E9E9E]">Customer</p>
+                      <p id="pass-customer" class="mt-0.5 text-sm font-bold text-white">-</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[#9E9E9E]">Service:</p>
+                      <p id="pass-services" class="mt-0.5 text-sm font-bold text-white">-</p>
+                    </div>
+                    <div class="sm:text-right">
+                      <p class="text-xs text-[#9E9E9E]">Total Price</p>
+                      <p id="pass-price" class="tabular-nums mt-0.5 text-2xl font-extrabold text-[#FFD100]">
+                        IDR 0
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-4">
+                    <p class="text-xs text-[#9E9E9E]">Location:</p>
+                    <p class="mt-0.5 text-sm font-bold text-white">
+                      Bintaro (1 Chair Private Session, Zero Queue)
+                    </p>
+                  </div>
+
+                  <div class="mt-4 border-t border-white/10 pt-3">
+                    <p class="text-xs text-[#9E9E9E]">Notes:</p>
+                    <p class="mt-0.5 text-xs text-white/85">
+                      Toleransi keterlambatan maks 10 menit. Struk telah dikirim ke WhatsApp &amp; Email.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mx-auto mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-3">
+                <a
+                  id="pass-wa-link"
+                  href={`https://wa.me/${barberWa}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-sm bg-[#FFD100] px-6 py-3 text-xs font-extrabold tracking-wider text-black transition-transform hover:-translate-y-0.5"
+                >
+                  CHAT WA BARBER &amp; SHARELOC →
+                </a>
+                <button
+                  type="button"
+                  onclick="window.print()"
+                  class="inline-flex items-center gap-2 rounded-sm border border-[#262626] bg-[#111111] px-6 py-3 text-xs font-bold tracking-wider text-white hover:border-[#FFD100]"
+                >
+                  SIMPAN STRUK / SCREENSHOT
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="relative overflow-hidden border-t border-[#262626] bg-[#090909] py-10">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+        <div class="flex items-center gap-4">
+          <img
+            src="/logo.png"
+            alt="Good Trouble Logo"
+            class="h-16 w-auto object-contain"
+            onerror="this.style.display='none';"
+          />
+          <div>
+            <a
+              href="https://www.instagram.com/goodtroublebarber"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-bold text-[#9E9E9E] hover:text-[#FFD100]"
+            >
+              @goodtroublebarber
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs text-[#9E9E9E]">
+          <span>Bintaro</span>
+          <span>Mon - Sun, 19:00 - 23:00 WIB</span>
+          <a href="/admin" class="text-[#9E9E9E]/60 hover:text-[#FFD100]">Admin</a>
+        </div>
+      </div>
+
+      <!-- Checkered ornament bottom-right -->
+      <div class="checkered-strip absolute bottom-0 right-0 h-4 w-32 opacity-80"></div>
+    </footer>
+
+    <script define:vars={{ barberWa, defaultService: MAIN_SERVICES[0], dates }}>
+      const state = {
+        mainService: {
+          id: defaultService.id,
+          name: defaultService.name,
+          price: defaultService.price,
+        },
+        addons: [],
+        selectedDate: dates[0].dateStr,
+        selectedDateLabel: dates[0].fullLabel,
+        selectedTime: null,
+        selectedTimeLabel: '',
+        bookedSlots: [], // { booking_date, session_time, status }
+      };
+
+      const serviceCards = document.querySelectorAll('.service-card');
+      const addonCards = document.querySelectorAll('.addon-card');
+      const dateBtns = document.querySelectorAll('.date-btn');
+      const sessionBtns = document.querySelectorAll('.session-btn');
+
+      const summaryServices = document.getElementById('summary-services');
+      const summaryDatetime = document.getElementById('summary-datetime');
+      const summaryTotal = document.getElementById('summary-total');
+      const availableCountLabel = document.getElementById('available-count-label');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingError = document.getElementById('booking-error');
+      const submitBtn = document.getElementById('submit-booking-btn');
+      const bookingFlow = document.getElementById('booking-flow');
+      const qrisPayment = document.getElementById('qris-payment');
+      const qrisBackBtn = document.getElementById('qris-back-btn');
+      const qrisError = document.getElementById('qris-error');
+      const confirmPaidBtn = document.getElementById('confirm-paid-btn');
+      const digitalPass = document.getElementById('digital-pass');
+      let pendingPayload = null;
+
+      function formatIDR(num) {
+        return 'IDR ' + Number(num).toLocaleString('id-ID');
+      }
+
+      function updateSummary() {
+        const addonNames = state.addons.map((a) => a.name);
+        summaryServices.textContent =
+          addonNames.length > 0
+            ? `${state.mainService.name.toUpperCase()} + ${addonNames.join(', ').toUpperCase()}`
+            : state.mainService.name.toUpperCase();
+
+        summaryDatetime.textContent = state.selectedTime
+          ? `${state.selectedDateLabel} · ${state.selectedTimeLabel}`
+          : `${state.selectedDateLabel} · Pilih jam`;
+
+        const total =
+          state.mainService.price +
+          state.addons.reduce((sum, a) => sum + a.price, 0);
+        summaryTotal.textContent = formatIDR(total);
+      }
+
+      serviceCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          serviceCards.forEach((c) => {
+            c.classList.remove('border-[#FFD100]', 'ring-1', 'ring-[#FFD100]');
+            c.classList.add('border-[#262626]');
+            const st = c.querySelector('.service-status');
+            if (st) {
+              st.textContent = 'PILIH →';
+              st.classList.remove('text-[#FFD100]');
+              st.classList.add('text-[#9E9E9E]');
+            }
+          });
+
+          card.classList.remove('border-[#262626]');
+          card.classList.add('border-[#FFD100]', 'ring-1', 'ring-[#FFD100]');
+          const st = card.querySelector('.service-status');
+          if (st) {
+            st.textContent = 'TERPILIH ✓';
+            st.classList.remove('text-[#9E9E9E]');
+            st.classList.add('text-[#FFD100]');
+          }
+
+          state.mainService = {
+            id: card.dataset.serviceId,
+            name: card.dataset.serviceName,
+            price: Number(card.dataset.servicePrice),
+          };
+          updateSummary();
+        });
+      });
+
+      addonCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.addonId;
+          const name = card.dataset.addonName;
+          const price = Number(card.dataset.addonPrice);
+          const idx = state.addons.findIndex((a) => a.id === id);
+
+          if (idx >= 0) {
+            state.addons.splice(idx, 1);
+            card.classList.remove('border-[#FFD100]', 'bg-[#FFD100]/10');
+            card.classList.add('border-[#262626]');
+          } else {
+            state.addons.push({ id, name, price });
+            card.classList.remove('border-[#262626]');
+            card.classList.add('border-[#FFD100]', 'bg-[#FFD100]/10');
+          }
+          updateSummary();
+        });
+      });
+
+      function renderSlots() {
+        // Update date badges
+        dateBtns.forEach((btn) => {
+          const d = btn.dataset.date;
+          const takenCount = state.bookedSlots.filter((s) => s.booking_date === d).length;
+          const rem = Math.max(0, 4 - takenCount);
+          const badge = btn.querySelector(`[data-badge-for="${d}"]`);
+          if (badge) {
+            badge.textContent = rem === 0 ? 'FULL' : `${rem} SLOTS`;
+          }
+        });
+
+        // Update session buttons for selectedDate
+        let availableCount = 0;
+        sessionBtns.forEach((btn) => {
+          const time = btn.dataset.sessionTime;
+          const isBooked = state.bookedSlots.some(
+            (s) => s.booking_date === state.selectedDate && s.session_time === time
+          );
+          const statusEl = btn.querySelector('.session-status');
+
+          btn.classList.remove(
+            'bg-[#FFD100]',
+            'text-black',
+            'border-[#FFD100]',
+            'opacity-40',
+            'cursor-not-allowed'
+          );
+          btn.classList.add('bg-[#090909]', 'text-white', 'border-[#262626]');
+
+          if (isBooked) {
+            btn.disabled = true;
+            btn.classList.add('opacity-40', 'cursor-not-allowed');
+            if (statusEl) {
+              statusEl.textContent = 'BOOKED';
+              statusEl.className = 'session-status mt-1.5 text-[11px] font-extrabold tracking-wider text-[#9E9E9E]';
+            }
+            if (state.selectedTime === time) {
+              state.selectedTime = null;
+              state.selectedTimeLabel = '';
+            }
+          } else {
+            availableCount++;
+            btn.disabled = false;
+            if (state.selectedTime === time) {
+              btn.classList.remove('bg-[#090909]', 'text-white', 'border-[#262626]');
+              btn.classList.add('bg-[#FFD100]', 'text-black', 'border-[#FFD100]');
+              if (statusEl) {
+                statusEl.textContent = 'SELECTED ✓';
+                statusEl.className = 'session-status mt-1.5 text-[11px] font-extrabold tracking-wider text-black';
+              }
+            } else if (statusEl) {
+              statusEl.textContent = 'AVAILABLE';
+              statusEl.className = 'session-status mt-1.5 text-[11px] font-extrabold tracking-wider text-[#FFD100]';
+            }
+          }
+        });
+
+        availableCountLabel.textContent = `${availableCount} Slot Tersedia`;
+        updateSummary();
+      }
+
+      dateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dateBtns.forEach((b) => {
+            b.classList.remove('border-[#FFD100]', 'bg-[#FFD100]', 'text-black');
+            b.classList.add('border-[#262626]', 'bg-[#090909]', 'text-white');
+          });
+          btn.classList.remove('border-[#262626]', 'bg-[#090909]', 'text-white');
+          btn.classList.add('border-[#FFD100]', 'bg-[#FFD100]', 'text-black');
+
+          state.selectedDate = btn.dataset.date;
+          state.selectedDateLabel = btn.dataset.fullLabel;
+          state.selectedTime = null;
+          state.selectedTimeLabel = '';
+          renderSlots();
+        });
+      });
+
+      sessionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          state.selectedTime = btn.dataset.sessionTime;
+          state.selectedTimeLabel = btn.dataset.sessionLabel;
+          renderSlots();
+        });
+      });
+
+      async function loadSlots() {
+        try {
+          const res = await fetch('/api/slots');
+          if (res.ok) {
+            const data = await res.json();
+            state.bookedSlots = data.slots || [];
+          }
+        } catch (e) {
+          console.error('Failed to load slots', e);
+        } finally {
+          renderSlots();
+        }
+      }
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        bookingError.classList.add('hidden');
+
+        if (!state.selectedTime) {
+          bookingError.textContent = 'Silakan pilih jam sesi malam terlebih dahulu.';
+          bookingError.classList.remove('hidden');
+          return;
+        }
+
+        const formData = new FormData(bookingForm);
+        pendingPayload = {
+          booking_date: state.selectedDate,
+          session_time: state.selectedTime,
+          customer_name: formData.get('customer_name'),
+          customer_wa: formData.get('customer_wa'),
+          customer_email: formData.get('customer_email'),
+          main_service: state.mainService.name,
+          addons: state.addons.map((a) => a.name),
+        };
+
+        const addonNames = state.addons.map((a) => `${a.name} (${Math.round(a.price / 1000)}K)`);
+        const serviceText =
+          addonNames.length > 0
+            ? `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K) + ${addonNames.join(' + ')}`
+            : `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K)`;
+        const total =
+          state.mainService.price +
+          state.addons.reduce((sum, a) => sum + a.price, 0);
+
+        document.getElementById('qris-total').textContent = formatIDR(total);
+        document.getElementById('qris-services').textContent = serviceText;
+        document.getElementById('qris-datetime').textContent = `${state.selectedDateLabel} · ${state.selectedTimeLabel}`;
+        document.getElementById('qris-email').textContent = pendingPayload.customer_email || '-';
+
+        qrisError.classList.add('hidden');
+        bookingFlow.classList.add('hidden');
+        qrisPayment.classList.remove('hidden');
+        qrisPayment.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      qrisBackBtn?.addEventListener('click', () => {
+        qrisPayment.classList.add('hidden');
+        bookingFlow.classList.remove('hidden');
+      });
+
+      confirmPaidBtn?.addEventListener('click', async () => {
+        if (!pendingPayload) return;
+        qrisError.classList.add('hidden');
+        confirmPaidBtn.disabled = true;
+        confirmPaidBtn.textContent = 'MEMPROSES STRUK & MENGIRIM EMAIL...';
+
+        try {
+          const res = await fetch('/api/book', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pendingPayload),
+          });
+          const data = await res.json();
+
+          if (!res.ok) {
+            qrisError.textContent = data.error || 'Gagal mengunci slot.';
+            qrisError.classList.remove('hidden');
+            await loadSlots();
+            return;
+          }
+
+          const b = data.booking;
+          const addonLabels = state.addons.map((a) => `${a.name} (${Math.round(a.price / 1000)}K)`);
+          const serviceDisplay =
+            addonLabels.length > 0
+              ? `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K) + ${addonLabels.join(' + ')}`
+              : `${state.mainService.name} (${Math.round(state.mainService.price / 1000)}K)`;
+
+          document.getElementById('pass-code').textContent = b.booking_code;
+          document.getElementById('pass-customer').textContent = b.customer_name;
+          document.getElementById('pass-datetime').textContent = `${state.selectedDateLabel} · ${state.selectedTimeLabel}`;
+          document.getElementById('pass-price').textContent = formatIDR(b.total_price);
+          document.getElementById('pass-services').textContent = serviceDisplay;
+
+          const waText = encodeURIComponent(
+            `Halo Good Trouble Barber! Saya ${b.customer_name} sudah booking & bayar via QRIS:\nKode: ${b.booking_code}\nTanggal: ${state.selectedDateLabel}\nJam: ${state.selectedTimeLabel}\nMohon info shareloc Bintaro ya!`
+          );
+          document.getElementById('pass-wa-link').href = `https://wa.me/${barberWa}?text=${waText}`;
+
+          qrisPayment.classList.add('hidden');
+          digitalPass.classList.remove('hidden');
+          digitalPass.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+          qrisError.textContent = 'Koneksi bermasalah. Silakan coba lagi.';
+          qrisError.classList.remove('hidden');
+        } finally {
+          confirmPaidBtn.disabled = false;
+          confirmPaidBtn.textContent = 'SUDAH BAYAR ✓';
+        }
+      });
+
+      loadSlots();
+
+      // Interactive looping gallery carousel
+      const galleryTrack = document.getElementById('gallery-track');
+      const galleryPrev = document.getElementById('gallery-prev');
+      const galleryNext = document.getElementById('gallery-next');
+
+      if (galleryTrack) {
+        let isPaused = false;
+        let isDragging = false;
+        let startX = 0;
+        let scrollStart = 0;
+
+        const stepAutoScroll = () => {
+          if (!isPaused && !isDragging) {
+            galleryTrack.scrollLeft += 0.8;
+            const half = galleryTrack.scrollWidth / 2;
+            if (galleryTrack.scrollLeft >= half) {
+              galleryTrack.scrollLeft -= half;
+            }
+          }
+          requestAnimationFrame(stepAutoScroll);
+        };
+        requestAnimationFrame(stepAutoScroll);
+
+        galleryTrack.addEventListener('mouseenter', () => (isPaused = true));
+        galleryTrack.addEventListener('mouseleave', () => {
+          isPaused = false;
+          isDragging = false;
+        });
+        galleryTrack.addEventListener('touchstart', () => (isPaused = true), { passive: true });
+        galleryTrack.addEventListener('touchend', () => {
+          setTimeout(() => (isPaused = false), 1200);
+        });
+
+        galleryTrack.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          startX = e.pageX - galleryTrack.offsetLeft;
+          scrollStart = galleryTrack.scrollLeft;
+        });
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+        galleryTrack.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          const x = e.pageX - galleryTrack.offsetLeft;
+          galleryTrack.scrollLeft = scrollStart - (x - startX) * 1.4;
+        });
+
+        const scrollByCard = (dir) => {
+          isPaused = true;
+          const half = galleryTrack.scrollWidth / 2;
+          if (dir < 0 && galleryTrack.scrollLeft <= 10) {
+            galleryTrack.scrollLeft += half;
+          }
+          galleryTrack.scrollBy({ left: dir * 290, behavior: 'smooth' });
+          setTimeout(() => (isPaused = false), 1500);
+        };
+
+        galleryPrev?.addEventListener('click', () => scrollByCard(-1));
+        galleryNext?.addEventListener('click', () => scrollByCard(1));
+      }
+    </script>
+  </body>
+</html>

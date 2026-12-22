@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090909;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #090909;
+    color: #ffffff;
+    overflow-x: hidden;
+    position: relative;
+  }
+}
+
+.font-display {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-marker {
+  font-family: 'Permanent Marker', cursive;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.grain-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.checkered-strip {
+  background-image:
+    linear-gradient(45deg, #ffd100 25%, transparent 25%),
+    linear-gradient(-45deg, #ffd100 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ffd100 75%),
+    linear-gradient(-45deg, transparent 75%, #ffd100 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: #090909;
+}
+
+.masking-tape {
+  background: rgba(255, 209, 0, 0.88);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  border-left: 2px dashed rgba(0, 0, 0, 0.25);
+  border-right: 2px dashed rgba(0, 0, 0, 0.25);
+}
+
+.ticket-perforated {
+  position: relative;
+}
+
+.ticket-perforated::before,
+.ticket-perforated::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  background-color: #090909;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  border: 1px solid #262626;
+  z-index: 10;
+}
+
+.ticket-perforated::before {
+  left: -13px;
+}
+
+.ticket-perforated::after {
+  right: -13px;
+}
+
+.chamfer-card {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
