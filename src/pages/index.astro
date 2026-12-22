@@ -10,7 +10,7 @@ import {
 
 const dates = getJakartaDates(7);
 const barberWa =
-  import.meta.env.PUBLIC_BARBER_WA ?? process.env.PUBLIC_BARBER_WA ?? '6281234567890';
+  import.meta.env.PUBLIC_BARBER_WA ?? process.env.PUBLIC_BARBER_WA ?? '6285774052836';
 ---
 
 <!doctype html>
@@ -31,7 +31,7 @@ const barberWa =
     />
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
   </head>
-  <body class="grain-bg min-h-screen bg-[#090909] text-white antialiased selection:bg-[#FFD100] selection:text-black">
+  <body class="grain-bg min-h-screen overflow-x-hidden bg-[#090909] text-white antialiased selection:bg-[#FFD100] selection:text-black">
     <!-- 1. STICKY HEADER (GLASSMORPHISM) -->
     <header class="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/60 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
@@ -427,20 +427,20 @@ const barberWa =
 
               <div class="grid gap-8 lg:grid-cols-12">
                 <!-- Left: Step 01 & Step 02 -->
-                <div class="space-y-8 lg:col-span-7">
+                <div class="min-w-0 space-y-8 lg:col-span-7">
                   <!-- 01. CHOOSE DATE -->
                   <div>
                     <p class="mb-3 text-xs font-extrabold tracking-widest text-[#FFD100] uppercase">
                       01. CHOOSE DATE
                     </p>
-                    <div class="flex gap-2.5 overflow-x-auto pb-2" id="date-picker">
+                    <div class="grid grid-cols-3 gap-2 sm:flex sm:gap-2.5 sm:overflow-x-auto sm:pb-2" id="date-picker">
                       {
                         dates.map((d, i) => (
                           <button
                             type="button"
                             data-date={d.dateStr}
                             data-full-label={d.fullLabel}
-                            class={`date-btn flex min-w-[96px] flex-col items-center rounded-sm border p-3 text-center transition-all ${
+                            class={`date-btn flex w-full sm:w-auto sm:min-w-[96px] flex-col items-center rounded-sm border p-2.5 sm:p-3 text-center transition-all ${
                               i === 0
                                 ? 'border-[#FFD100] bg-[#FFD100] text-black'
                                 : 'border-[#262626] bg-[#090909] text-white hover:border-[#FFD100]/60'
@@ -505,7 +505,7 @@ const barberWa =
                 </div>
 
                 <!-- Right: Step 03 -->
-                <div class="lg:col-span-5">
+                <div class="min-w-0 lg:col-span-5">
                   <form
                     id="booking-form"
                     class="rounded-sm border border-[#262626] bg-[#090909] p-5 space-y-4"
@@ -682,9 +682,6 @@ const barberWa =
                           <span class="h-full w-[2px] bg-black"></span>
                           <span class="h-full w-[2px] bg-black"></span>
                         </div>
-                        <p class="mt-1 text-[9px] font-bold tracking-widest text-[#9E9E9E]">
-                          GT-BINTARO-2026
-                        </p>
                       </div>
                       <div class="rounded-sm bg-white p-1">
                         <svg class="h-10 w-10 text-black" viewBox="0 0 24 24" fill="currentColor">
