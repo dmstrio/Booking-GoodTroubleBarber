@@ -1090,7 +1090,7 @@ const barberWa = '6285774052836';
         document.getElementById('pass-services').textContent = serviceDisplay;
 
         const waText = encodeURIComponent(
-          `Halo Good Trouble Barber! Saya ${pendingPayload.customer_name} sudah booking & bayar via QRIS:\nKode: ${bookingCode}\nLayanan: ${serviceDisplay}\nTanggal: ${state.selectedDateLabel}\nJam: ${state.selectedTimeLabel}\nTotal: ${formatIDR(total)}\nMohon konfirmasi & info shareloc Bintaro ya!`
+          `Halo Good Trouble Barber! Saya ${pendingPayload.customer_name} sudah booking & bayar via QRIS:\nLayanan: ${serviceDisplay}\nTanggal: ${state.selectedDateLabel}\nJam: ${state.selectedTimeLabel}\nTotal: ${formatIDR(total)}\nMohon konfirmasi & info shareloc Bintaro ya!`
         );
         document.getElementById('pass-wa-link').href = `https://wa.me/${barberWa}?text=${waText}`;
 
